@@ -44,6 +44,10 @@ COPY --from=builder /app/tsconfig.json ./tsconfig.json
 COPY --from=builder /app/db ./db
 COPY --from=builder /app/src ./src
 
+RUN chown -R node:node /app
+
+USER node
+
 EXPOSE 3000
 
 CMD ["npm", "run", "start"]
